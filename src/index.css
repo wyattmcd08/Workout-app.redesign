@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ──────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html {
+  height: 100%;
+  /* Prevent iOS Safari font size change on orientation */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: #0A0A0F;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  background: #0A0A0F;
+  color: #F1F5F9;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    system-ui, sans-serif;
+  overscroll-behavior: none;
+  /* Prevent horizontal scroll on page level */
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+  background: #0A0A0F;
+}
+
+/* ── Scroll ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* ── Safe area utility classes ────────────────────────────────────────────── */
+.safe-top    { padding-top:    env(safe-area-inset-top);    }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-left   { padding-left:   env(safe-area-inset-left);   }
+.safe-right  { padding-right:  env(safe-area-inset-right);  }
+
+/* ── Page wrapper ─────────────────────────────────────────────────────────── */
+.page {
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: max(env(safe-area-inset-top), 16px);
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  padding-left:  max(env(safe-area-inset-left),  16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+}
+
+/* ── Bottom nav ───────────────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 50;
+}
+
+/* ── Card glow ────────────────────────────────────────────────────────────── */
+.card-glow-violet { box-shadow: 0 0 24px rgba(139, 92, 246, 0.18); }
+.card-glow-cyan   { box-shadow: 0 0 24px rgba(34, 211, 238, 0.15); }
+.card-glow-emerald{ box-shadow: 0 0 24px rgba(16, 185, 129, 0.15); }
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+.num-display {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.grad-text-violet {
+  background: linear-gradient(135deg, #8B5CF6, #C084FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-text-cyan {
+  background: linear-gradient(135deg, #22D3EE, #6366F1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-text-gold {
+  background: linear-gradient(135deg, #F59E0B, #F97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Input reset ──────────────────────────────────────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Range slider ─────────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #8B5CF6;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(139,92,246,0.5);
+}
+
+/* ── Frosted glass ─────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(17, 17, 24, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  margin: 0;
+}
+
+/* ── Recharts dark theme ──────────────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255,255,255,0.04);
+}
+.recharts-text { fill: #64748B; }
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1E1E2A !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 12px !important;
+}
