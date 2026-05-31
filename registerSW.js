@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/Workout-app.redesign/sw.js', { scope: '/Workout-app.redesign/' })})}
